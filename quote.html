@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get a Quote, Client Service &amp; Contact — MTIA Insurance</title>
+  <meta name="description" content="Start an insurance quote via Canopy Connect or manual form, submit a client service request, or contact MTIA Insurance in Lexington, Ohio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=SUSE:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="MTIA Insurance Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="bm-light">M</span><span class="bm-dark">T</span>
+          <span class="bm-dark">I</span><span class="bm-light">A</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">MTIA Insurance</span>
+          <span class="brand-tag">Timing is Everything</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="coverage.html">Coverage</a>
+        <a href="claims.html">Claims &amp; Carriers</a>
+        <a href="agents.html">Our Agents</a>
+        <a href="quote.html#service" aria-current="page">Client Service</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:14197755758" class="header-phone">(419) 775-5758</a>
+        <a href="quote.html" class="btn btn-primary header-cta">Get a quote</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a href="index.html">Home <span class="mono">01</span></a>
+      <a href="coverage.html">Coverage &amp; Industries <span class="mono">02</span></a>
+      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">03</span></a>
+      <a href="agents.html">Our 6 Local Agents <span class="mono">04</span></a>
+      <a href="quote.html#service" aria-current="page">Client Service Request <span class="mono">05</span></a>
+      <a href="quote.html#contact">Contact &amp; Office Hours <span class="mono">06</span></a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload policy via Canopy Connect</a>
+      <a href="tel:14197755758" class="btn btn-ghost mono">Call (419) 775-5758</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Path 1: Fast Canopy Connect Option -->
+    <section class="section-tight section-clover">
+      <div class="container worksheet-grid">
+        <div class="worksheet-copy">
+          <p class="eyebrow">Fastest Path · Existing Policyholders</p>
+          <h1 class="page-h1">Have an online login with your current insurer?</h1>
+          <p class="lead">
+            Skip manual forms. Upload your current policy details securely with Canopy Connect in about 60 seconds so our agents can build an exact apples-to-apples comparison across 20+ carriers.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload documents via Canopy &rarr;</a>
+            <button type="button" class="btn btn-outline" data-open-video>Watch step-by-step video</button>
+          </div>
+        </div>
+
+        <div class="worksheet-card">
+          <div class="worksheet-card-head">
+            <h3>What Canopy Connect shares</h3>
+            <span>Read-only · Encrypted</span>
+          </div>
+          <div class="worksheet-rows">
+            <div class="worksheet-row">
+              <span class="worksheet-row-label">Current declarations &amp; limits</span>
+              <span class="worksheet-row-val is-accent">Verified</span>
+            </div>
+            <div class="worksheet-row">
+              <span class="worksheet-row-label">Vehicles, VINs &amp; listed drivers</span>
+              <span class="worksheet-row-val is-accent">Auto-filled</span>
+            </div>
+            <div class="worksheet-row">
+              <span class="worksheet-row-label">Changes to your current policy</span>
+              <span class="worksheet-row-val">None</span>
+            </div>
+          </div>
+          <p class="worksheet-footnote">Don't have an online carrier account, or need a commercial/life quote or policy change? Use the clean forms below.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Path 2: Quote & Client Service Tabs -->
+    <section class="section" id="quote-forms">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:28px;">
+          <div class="section-head-stack">
+            <p class="eyebrow">Direct Request</p>
+            <h2 class="section-h2">Start a quote or service request.</h2>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Request type">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="quote">Request a Quote</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="service" id="service">Client Service Request</button>
+        </div>
+
+        <!-- Tab 1: Quote Request -->
+        <div class="form-card" data-tab-panel="quote">
+          <form data-draft-form data-subject="New Insurance Quote Request — MTIA Website">
+            <div class="form-grid">
+              <div class="field">
+                <label for="q-name">Full Name *</label>
+                <input id="q-name" name="Full Name" type="text" required placeholder="First and last name">
+              </div>
+              <div class="field">
+                <label for="q-phone">Phone *</label>
+                <input id="q-phone" name="Phone" type="tel" required placeholder="(419) 555-0100">
+              </div>
+              <div class="field">
+                <label for="q-email">Email *</label>
+                <input id="q-email" name="Email" type="email" required placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="q-contact">Best way to reach you *</label>
+                <select id="q-contact" name="Preferred Contact" required>
+                  <option value="Phone">Phone call</option>
+                  <option value="Text">Text message</option>
+                  <option value="Email">Email</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="q-address">Street Address, City, OH &amp; ZIP *</label>
+                <input id="q-address" name="Address" type="text" required placeholder="123 Main St, Lexington, OH 44904">
+              </div>
+
+              <div class="field span-2">
+                <label>Coverage needed (select all that apply) *</label>
+                <div class="choice-row">
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Home / Condo / Renters"> Home / Property</label>
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Auto / Vehicles"> Auto</label>
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Commercial / Business"> Commercial</label>
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Life / Annuities"> Life</label>
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Watercraft / Toys"> Boat / RV</label>
+                  <label class="choice-pill"><input type="checkbox" name="Coverage" value="Umbrella Liability"> Umbrella</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="q-carrier">Current insurance carrier</label>
+                <input id="q-carrier" name="Current Carrier" type="text" placeholder="e.g., State Farm, Allstate, or None">
+              </div>
+
+              <div class="field">
+                <label>Do you have online access with your current carrier?</label>
+                <div class="choice-row">
+                  <label class="choice-pill"><input type="radio" name="Online Carrier Account" value="Yes"> Yes</label>
+                  <label class="choice-pill"><input type="radio" name="Online Carrier Account" value="No" checked> No</label>
+                </div>
+              </div>
+
+              <div class="field span-2">
+                <label for="q-notes">Additional details (renewal date, vehicles, business type, or questions)</label>
+                <textarea id="q-notes" name="Notes" rows="3" placeholder="Optional details to help your agent prepare faster"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-notice">
+              <strong>How this works:</strong> Submitting prepares a clean summary below so you can send it straight to <strong>info@mtiainsurance.com</strong> from your email app (or call <strong>(419) 775-5758</strong>). On launch, this form connects directly to MTIA's WPForms / agency CRM inbox.
+            </div>
+
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;">
+              <button type="submit" class="btn btn-primary">Prepare quote summary</button>
+              <a href="tel:14197755758" class="btn btn-outline mono">Or call (419) 775-5758</a>
+            </div>
+          </form>
+
+          <div class="draft-box" data-draft-box aria-live="polite">
+            <strong style="color:var(--accent);font-family:var(--font-mono);font-size:0.8rem;">READY TO SEND — NOT YET TRANSMITTED</strong>
+            <p style="margin:8px 0 0;font-size:0.92rem;color:var(--text-muted);">Review your details below and click the button to open your email addressed to MTIA Insurance:</p>
+            <pre data-draft-preview></pre>
+            <div class="hero-cta-row">
+              <a href="mailto:info@mtiainsurance.com" class="btn btn-primary" data-draft-mailto>Open email to info@mtiainsurance.com &rarr;</a>
+              <a href="tel:14197755758" class="btn btn-outline mono">Call (419) 775-5758</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Client Service Request (fixes 1979-only DOB bug!) -->
+        <div class="form-card" data-tab-panel="service" style="display:none;">
+          <form data-draft-form data-subject="Client Service Request — MTIA Website">
+            <div class="form-grid">
+              <div class="field">
+                <label for="s-name">Policyholder Full Name *</label>
+                <input id="s-name" name="Policyholder Name" type="text" required placeholder="Full legal name on policy">
+              </div>
+              <div class="field">
+                <label for="s-dob">Policyholder Date of Birth *</label>
+                <input id="s-dob" name="Date of Birth" type="date" required min="1920-01-01" max="2010-12-31">
+              </div>
+              <div class="field">
+                <label for="s-phone">Phone *</label>
+                <input id="s-phone" name="Phone" type="tel" required placeholder="(419) 555-0100">
+              </div>
+              <div class="field">
+                <label for="s-email">Email *</label>
+                <input id="s-email" name="Email" type="email" required placeholder="you@example.com">
+              </div>
+              <div class="field span-2">
+                <label>I would like to... *</label>
+                <div class="choice-row">
+                  <label class="choice-pill"><input type="radio" name="Request Type" value="Request Change(s) to Existing Policy" checked> Request change(s) to existing policy</label>
+                  <label class="choice-pill"><input type="radio" name="Request Type" value="Obtain Customer Portal Information"> Obtain customer portal information</label>
+                  <label class="choice-pill"><input type="radio" name="Request Type" value="Request ID Card or Certificate of Insurance"> Request ID card / Certificate</label>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="s-details">Describe the change or request *</label>
+                <textarea id="s-details" name="Service Details" rows="4" required placeholder="e.g., Add/replace a vehicle, update address or mortgagee, request proof of insurance..."></textarea>
+              </div>
+            </div>
+
+            <div class="preview-notice">
+              <strong>Important coverage notice:</strong> Submitting a service request does not bind, change, or cancel coverage until confirmed directly by a licensed MTIA agent.
+            </div>
+
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;">
+              <button type="submit" class="btn btn-primary">Prepare service email</button>
+              <a href="tel:14197755758" class="btn btn-outline mono">Or call (419) 775-5758</a>
+            </div>
+          </form>
+
+          <div class="draft-box" data-draft-box aria-live="polite">
+            <strong style="color:var(--accent);font-family:var(--font-mono);font-size:0.8rem;">READY TO SEND — NOT YET TRANSMITTED</strong>
+            <p style="margin:8px 0 0;font-size:0.92rem;color:var(--text-muted);">Click below to send this request to our Lexington office:</p>
+            <pre data-draft-preview></pre>
+            <div class="hero-cta-row">
+              <a href="mailto:info@mtiainsurance.com" class="btn btn-primary" data-draft-mailto>Open email to info@mtiainsurance.com &rarr;</a>
+              <a href="tel:14197755758" class="btn btn-outline mono">Call (419) 775-5758</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Office Contact & Directions -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:32px;">
+          <div class="section-head-stack">
+            <p class="eyebrow">Visit or Call</p>
+            <h2 class="section-h2">14 W Main St, Lexington, Ohio.</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid" style="margin-top:0;">
+          <div class="stat-cell">
+            <div class="stat-val" style="font-size:1.45rem;">(419) 775-5758</div>
+            <div class="stat-label"><a href="tel:14197755758" style="color:var(--accent);">Office Phone (tap to call)</a><br>Fax: (419) 464-9961</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val" style="font-size:1.3rem;">Mon – Fri</div>
+            <div class="stat-label">9:00 AM – 5:00 PM<br>Saturdays by Appointment</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val" style="font-size:1.25rem;">14 W Main St</div>
+            <div class="stat-label">Lexington, Ohio 44904<br><a href="https://maps.google.com/?q=14+W+Main+St,+Lexington,+OH+44904" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Get directions &rarr;</a></div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val" style="font-size:1.15rem;">info@mtia…</div>
+            <div class="stat-label"><a href="mailto:info@mtiainsurance.com" style="color:var(--accent);">info@mtiainsurance.com</a><br>Facebook &amp; Instagram: @mtiainsurance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Visit our office</h4>
+          <p><strong style="color:var(--text);">Matthew Trittschuh Insurance Agency</strong></p>
+          <p>14 W Main St<br>Lexington, Ohio 44904</p>
+          <div class="siaa-badge"><img src="assets/img/siaa-logo.png" alt="SIAA Strategic Insurance Agency Alliance"></div>
+        </div>
+        <div class="footer-col">
+          <h4>Hours &amp; Direct Line</h4>
+          <p>Monday – Friday: 9 AM – 5 PM<br>Saturdays by Appointment</p>
+          <a href="tel:14197755758" class="mono">Phone: (419) 775-5758</a>
+          <p class="mono">Fax: (419) 464-9961</p>
+          <a href="mailto:info@mtiainsurance.com" class="mono">info@mtiainsurance.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="coverage.html">Personal &amp; Commercial Coverage</a>
+          <a href="claims.html">Claims Directory (23 Carriers)</a>
+          <a href="agents.html">Our 6 Licensed Agents</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer">Canopy Connect Policy Upload</a>
+          <a href="https://www.facebook.com/mtiainsurance" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/mtiainsurance/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>&copy; Matthew Trittschuh Insurance Agency (MTIA) · Serving Ohio since 2011.</span>
+        <span>Coverage cannot be bound, altered, or canceled via website without confirmation from a licensed agent.</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">MTIA INSURANCE</div>
+    </div>
+  </footer>
+
+  <!-- Canopy Walkthrough Video Modal -->
+  <div class="modal-backdrop" data-video-modal role="dialog" aria-modal="true" aria-label="Canopy Connect step-by-step video">
+    <div class="modal-panel">
+      <div class="modal-bar">
+        <strong>Canopy Connect · Step-by-Step Policy Upload Guide</strong>
+        <button type="button" class="modal-close" data-close-video>Close &times;</button>
+      </div>
+      <div class="video-ratio">
+        <iframe src="" title="MTIA Insurance Canopy Connect Guide" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

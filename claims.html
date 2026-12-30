@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -25,6 +26,7 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#blueprint">Plan Builder</a>
         <a href="coverage.html">Coverage</a>
         <a href="claims.html" aria-current="page">Claims &amp; Carriers</a>
         <a href="agents.html">Our Agents</a>
@@ -45,11 +47,12 @@
   <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="index.html">Home <span class="mono">01</span></a>
-      <a href="coverage.html">Coverage &amp; Industries <span class="mono">02</span></a>
-      <a href="claims.html" aria-current="page">Claims &amp; 23 Carriers <span class="mono">03</span></a>
-      <a href="agents.html">Our 6 Local Agents <span class="mono">04</span></a>
-      <a href="quote.html#service">Client Service Request <span class="mono">05</span></a>
-      <a href="quote.html#contact">Contact &amp; Office Hours <span class="mono">06</span></a>
+      <a href="index.html#blueprint">Interactive Plan Builder <span class="mono">02</span></a>
+      <a href="coverage.html">Coverage &amp; Industries <span class="mono">03</span></a>
+      <a href="claims.html" aria-current="page">Claims &amp; 23 Carriers <span class="mono">04</span></a>
+      <a href="agents.html">Our 6 Local Agents <span class="mono">05</span></a>
+      <a href="quote.html#service">Client Service Request <span class="mono">06</span></a>
+      <a href="quote.html#contact">Contact &amp; Office Map <span class="mono">07</span></a>
     </nav>
     <div class="mobile-drawer-footer">
       <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload policy via Canopy Connect</a>
@@ -66,7 +69,7 @@
           <h1 class="page-h1">Need to report a claim? Call direct or call us first.</h1>
         </div>
         <div class="hero-sub-col">
-          <p class="lead">Filter our 23 carrier claims numbers below for immediate 24/7 reporting, or reach our Lexington office during business hours if you want advice before filing.</p>
+          <p class="lead">Filter our 23 carrier claims numbers by name or line of business for immediate 24/7 reporting, or reach our Lexington office during business hours if you want advice before filing.</p>
           <div class="hero-cta-row">
             <a href="tel:14197755758" class="btn btn-primary mono">Call MTIA: (419) 775-5758</a>
             <a href="#directory" class="btn btn-outline">Search carriers</a>
@@ -75,10 +78,10 @@
       </div>
     </section>
 
-    <!-- Searchable 23-Carrier Direct Claims Directory -->
+    <!-- Searchable & Filterable 23-Carrier Direct Claims Directory -->
     <section class="section" id="directory">
       <div class="container">
-        <div class="section-head" style="margin-bottom:28px;">
+        <div class="section-head" style="margin-bottom:24px;">
           <div class="section-head-stack">
             <p class="eyebrow">Direct Claims Lines</p>
             <h2 class="section-h2">23 partner carrier numbers.</h2>
@@ -92,30 +95,38 @@
           <span class="mono" style="font-size:0.78rem;color:var(--text-dim);">Tap any number on mobile to dial immediately</span>
         </div>
 
+        <div class="filter-pills" role="group" aria-label="Filter claims carriers by category">
+          <button type="button" class="pill-opt is-selected" data-claim-cat="all">All 23</button>
+          <button type="button" class="pill-opt" data-claim-cat="personal">Home &amp; Auto</button>
+          <button type="button" class="pill-opt" data-claim-cat="commercial">Commercial</button>
+          <button type="button" class="pill-opt" data-claim-cat="specialty">Boat / Classic / Specialty</button>
+          <button type="button" class="pill-opt" data-claim-cat="life">Life</button>
+        </div>
+
         <div class="claims-directory">
-          <div class="claim-row" data-claim-row data-search="American Modern 1-800-375-2075"><span class="claim-carrier">American Modern</span><a href="tel:18003752075" class="claim-phone">1-800-375-2075</a><a href="tel:18003752075" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="AMTrust 1-877-207-3119"><span class="claim-carrier">AMTrust</span><a href="tel:18772073119" class="claim-phone">1-877-207-3119</a><a href="tel:18772073119" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Central Insurance Companies 1-888-263-2924"><span class="claim-carrier">Central Insurance Companies</span><a href="tel:18882632924" class="claim-phone">1-888-263-2924</a><a href="tel:18882632924" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Dairyland Insurance 1-800-334-0090"><span class="claim-carrier">Dairyland Insurance</span><a href="tel:18003340090" class="claim-phone">1-800-334-0090</a><a href="tel:18003340090" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Donegal 1-800-877-9006"><span class="claim-carrier">Donegal</span><a href="tel:18008779006" class="claim-phone">1-800-877-9006</a><a href="tel:18008779006" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Encompass 1-800-588-7400"><span class="claim-carrier">Encompass</span><a href="tel:18005887400" class="claim-phone">1-800-588-7400</a><a href="tel:18005887400" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Foremost Insurance Group 1-800-274-7865"><span class="claim-carrier">Foremost Insurance Group</span><a href="tel:18002747865" class="claim-phone">1-800-274-7865</a><a href="tel:18002747865" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Grange Insurance 1-800-445-3030"><span class="claim-carrier">Grange Insurance</span><a href="tel:18004453030" class="claim-phone">1-800-445-3030</a><a href="tel:18004453030" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Guard Insurance Group 1-800-673-2465"><span class="claim-carrier">Guard Insurance Group</span><a href="tel:18006732465" class="claim-phone">1-800-673-2465 x1300</a><a href="tel:18006732465" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Hagerty 1-800-922-4050"><span class="claim-carrier">Hagerty</span><a href="tel:18009224050" class="claim-phone">1-800-922-4050</a><a href="tel:18009224050" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Harleysville 1-800-892-8877"><span class="claim-carrier">Harleysville</span><a href="tel:18008928877" class="claim-phone">1-800-892-8877</a><a href="tel:18008928877" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Hartford The Hartford 1-800-327-3636"><span class="claim-carrier">The Hartford</span><a href="tel:18003273636" class="claim-phone">1-800-327-3636</a><a href="tel:18003273636" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Kansas City Life 1-800-821-6164"><span class="claim-carrier">Kansas City Life</span><a href="tel:18008216164" class="claim-phone">1-800-821-6164</a><a href="tel:18008216164" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Liberty Mutual 1-800-225-2467"><span class="claim-carrier">Liberty Mutual</span><a href="tel:18002252467" class="claim-phone">1-800-225-2467</a><a href="tel:18002252467" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Merchants 1-800-952-5246"><span class="claim-carrier">Merchants</span><a href="tel:18009525246" class="claim-phone">1-800-952-5246</a><a href="tel:18009525246" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="MetLife 1-800-854-6011"><span class="claim-carrier">MetLife</span><a href="tel:18008546011" class="claim-phone">1-800-854-6011</a><a href="tel:18008546011" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="National General 1-800-325-1088"><span class="claim-carrier">National General</span><a href="tel:18003251088" class="claim-phone">1-800-325-1088</a><a href="tel:18003251088" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Nationwide 1-800-421-3535"><span class="claim-carrier">Nationwide</span><a href="tel:18004213535" class="claim-phone">1-800-421-3535</a><a href="tel:18004213535" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Progressive 1-800-776-4737"><span class="claim-carrier">Progressive</span><a href="tel:18007764737" class="claim-phone">1-800-776-4737</a><a href="tel:18007764737" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Safeco 1-800-332-3226"><span class="claim-carrier">Safeco</span><a href="tel:18003323226" class="claim-phone">1-800-332-3226</a><a href="tel:18003323226" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="State Auto 1-800-766-1853"><span class="claim-carrier">State Auto</span><a href="tel:18007661853" class="claim-phone">1-800-766-1853</a><a href="tel:18007661853" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Travelers 1-800-252-4633"><span class="claim-carrier">Travelers</span><a href="tel:18002524633" class="claim-phone">1-800-252-4633</a><a href="tel:18002524633" class="claim-call-btn">Call claims &rarr;</a></div>
-          <div class="claim-row" data-claim-row data-search="Western Reserve Group 1-800-362-0426"><span class="claim-carrier">Western Reserve Group</span><a href="tel:18003620426" class="claim-phone">1-800-362-0426</a><a href="tel:18003620426" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty" data-search="American Modern 1-800-375-2075"><span class="claim-carrier">American Modern</span><span class="claim-cat">Specialty / Boat / Home</span><a href="tel:18003752075" class="claim-phone">1-800-375-2075</a><a href="tel:18003752075" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="commercial" data-search="AMTrust 1-877-207-3119"><span class="claim-carrier">AMTrust</span><span class="claim-cat">Commercial</span><a href="tel:18772073119" class="claim-phone">1-877-207-3119</a><a href="tel:18772073119" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Central Insurance Companies 1-888-263-2924"><span class="claim-carrier">Central Insurance Companies</span><span class="claim-cat">Home / Auto / Commercial</span><a href="tel:18882632924" class="claim-phone">1-888-263-2924</a><a href="tel:18882632924" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty" data-search="Dairyland Insurance 1-800-334-0090"><span class="claim-carrier">Dairyland Insurance</span><span class="claim-cat">Auto / Motorcycle</span><a href="tel:18003340090" class="claim-phone">1-800-334-0090</a><a href="tel:18003340090" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Donegal 1-800-877-9006"><span class="claim-carrier">Donegal</span><span class="claim-cat">Personal &amp; Commercial</span><a href="tel:18008779006" class="claim-phone">1-800-877-9006</a><a href="tel:18008779006" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal" data-search="Encompass 1-800-588-7400"><span class="claim-carrier">Encompass</span><span class="claim-cat">Home &amp; Auto</span><a href="tel:18005887400" class="claim-phone">1-800-588-7400</a><a href="tel:18005887400" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty" data-search="Foremost Insurance Group 1-800-274-7865"><span class="claim-carrier">Foremost Insurance Group</span><span class="claim-cat">Specialty / RV / Mobile</span><a href="tel:18002747865" class="claim-phone">1-800-274-7865</a><a href="tel:18002747865" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial life" data-search="Grange Insurance 1-800-445-3030"><span class="claim-carrier">Grange Insurance</span><span class="claim-cat">Home / Auto / Business / Life</span><a href="tel:18004453030" class="claim-phone">1-800-445-3030</a><a href="tel:18004453030" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="commercial" data-search="Guard Insurance Group 1-800-673-2465"><span class="claim-carrier">Guard Insurance Group</span><span class="claim-cat">Commercial</span><a href="tel:18006732465" class="claim-phone">1-800-673-2465 x1300</a><a href="tel:18006732465" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="specialty" data-search="Hagerty 1-800-922-4050"><span class="claim-carrier">Hagerty</span><span class="claim-cat">Classic &amp; Collector Cars</span><a href="tel:18009224050" class="claim-phone">1-800-922-4050</a><a href="tel:18009224050" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="commercial personal" data-search="Harleysville 1-800-892-8877"><span class="claim-carrier">Harleysville</span><span class="claim-cat">Commercial &amp; Personal</span><a href="tel:18008928877" class="claim-phone">1-800-892-8877</a><a href="tel:18008928877" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Hartford The Hartford 1-800-327-3636"><span class="claim-carrier">The Hartford</span><span class="claim-cat">Home / Auto / Commercial</span><a href="tel:18003273636" class="claim-phone">1-800-327-3636</a><a href="tel:18003273636" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="life" data-search="Kansas City Life 1-800-821-6164"><span class="claim-carrier">Kansas City Life</span><span class="claim-cat">Life &amp; Annuities</span><a href="tel:18008216164" class="claim-phone">1-800-821-6164</a><a href="tel:18008216164" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Liberty Mutual 1-800-225-2467"><span class="claim-carrier">Liberty Mutual</span><span class="claim-cat">Home / Auto / Commercial</span><a href="tel:18002252467" class="claim-phone">1-800-225-2467</a><a href="tel:18002252467" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="commercial personal" data-search="Merchants 1-800-952-5246"><span class="claim-carrier">Merchants</span><span class="claim-cat">Commercial &amp; Personal</span><a href="tel:18009525246" class="claim-phone">1-800-952-5246</a><a href="tel:18009525246" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal life" data-search="MetLife 1-800-854-6011"><span class="claim-carrier">MetLife</span><span class="claim-cat">Personal &amp; Life</span><a href="tel:18008546011" class="claim-phone">1-800-854-6011</a><a href="tel:18008546011" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty" data-search="National General 1-800-325-1088"><span class="claim-carrier">National General</span><span class="claim-cat">Auto / RV / Personal</span><a href="tel:18003251088" class="claim-phone">1-800-325-1088</a><a href="tel:18003251088" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial life" data-search="Nationwide 1-800-421-3535"><span class="claim-carrier">Nationwide</span><span class="claim-cat">Home / Auto / Business / Life</span><a href="tel:18004213535" class="claim-phone">1-800-421-3535</a><a href="tel:18004213535" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty commercial" data-search="Progressive 1-800-776-4737"><span class="claim-carrier">Progressive</span><span class="claim-cat">Auto / Boat / Commercial Auto</span><a href="tel:18007764737" class="claim-phone">1-800-776-4737</a><a href="tel:18007764737" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal specialty" data-search="Safeco 1-800-332-3226"><span class="claim-carrier">Safeco</span><span class="claim-cat">Home / Auto / Boat</span><a href="tel:18003323226" class="claim-phone">1-800-332-3226</a><a href="tel:18003323226" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="State Auto 1-800-766-1853"><span class="claim-carrier">State Auto</span><span class="claim-cat">Personal &amp; Commercial</span><a href="tel:18007661853" class="claim-phone">1-800-766-1853</a><a href="tel:18007661853" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Travelers 1-800-252-4633"><span class="claim-carrier">Travelers</span><span class="claim-cat">Home / Auto / Commercial</span><a href="tel:18002524633" class="claim-phone">1-800-252-4633</a><a href="tel:18002524633" class="claim-call-btn">Call claims &rarr;</a></div>
+          <div class="claim-row" data-claim-row data-cats="personal commercial" data-search="Western Reserve Group 1-800-362-0426"><span class="claim-carrier">Western Reserve Group</span><span class="claim-cat">Home / Auto / Farm &amp; Biz</span><a href="tel:18003620426" class="claim-phone">1-800-362-0426</a><a href="tel:18003620426" class="claim-call-btn">Call claims &rarr;</a></div>
         </div>
 
         <p data-claims-empty style="display:none;padding:28px 0;color:var(--text-muted);">

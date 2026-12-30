@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -25,6 +26,7 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#blueprint">Plan Builder</a>
         <a href="coverage.html">Coverage</a>
         <a href="claims.html">Claims &amp; Carriers</a>
         <a href="agents.html" aria-current="page">Our Agents</a>
@@ -45,11 +47,12 @@
   <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="index.html">Home <span class="mono">01</span></a>
-      <a href="coverage.html">Coverage &amp; Industries <span class="mono">02</span></a>
-      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">03</span></a>
-      <a href="agents.html" aria-current="page">Our 6 Local Agents <span class="mono">04</span></a>
-      <a href="quote.html#service">Client Service Request <span class="mono">05</span></a>
-      <a href="quote.html#contact">Contact &amp; Office Hours <span class="mono">06</span></a>
+      <a href="index.html#blueprint">Interactive Plan Builder <span class="mono">02</span></a>
+      <a href="coverage.html">Coverage &amp; Industries <span class="mono">03</span></a>
+      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">04</span></a>
+      <a href="agents.html" aria-current="page">Our 6 Local Agents <span class="mono">05</span></a>
+      <a href="quote.html#service">Client Service Request <span class="mono">06</span></a>
+      <a href="quote.html#contact">Contact &amp; Office Map <span class="mono">07</span></a>
     </nav>
     <div class="mobile-drawer-footer">
       <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload policy via Canopy Connect</a>
@@ -66,7 +69,7 @@
           <h1 class="page-h1">Six licensed agents who live right here in Ohio.</h1>
         </div>
         <div class="hero-sub-col">
-          <p class="lead">The team at MTIA is made up of dedicated insurance professionals who live and work in Mansfield, Lexington, Crestline, Galion, and Knox County. Get to know us — then stop by 14 W Main St so we can get to know you.</p>
+          <p class="lead">Filter by local Ohio community below to meet the agent who knows your neighborhood — then stop by 14 W Main St so we can get to know you.</p>
           <div class="hero-cta-row">
             <a href="quote.html" class="btn btn-primary">Work with an agent</a>
             <a href="tel:14197755758" class="btn btn-outline mono">(419) 775-5758</a>
@@ -77,7 +80,14 @@
 
     <section class="section-tight">
       <div class="container">
-        <article class="agent-bio-row" id="matthew">
+        <div class="filter-pills" role="group" aria-label="Filter agents by Ohio community">
+          <button type="button" class="pill-opt is-selected" data-agent-filter="all">All 6 Agents</button>
+          <button type="button" class="pill-opt" data-agent-filter="mansfield">Lexington &amp; Mansfield</button>
+          <button type="button" class="pill-opt" data-agent-filter="galion">Crestline &amp; Galion</button>
+          <button type="button" class="pill-opt" data-agent-filter="knox">Fredericktown &amp; Knox County</button>
+        </div>
+
+        <article class="agent-bio-row" id="matthew" data-agent-area="mansfield">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-matthew.jpg" alt="Matthew Trittschuh with family">
           </div>
@@ -90,12 +100,12 @@
           </div>
         </article>
 
-        <article class="agent-bio-row" id="ben">
+        <article class="agent-bio-row" id="ben" data-agent-area="mansfield galion knox">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-ben.jpg" alt="Ben Ramey with his dog" style="object-position: center 12%;">
           </div>
           <div class="agent-bio-text">
-            <span class="agent-role">Licensed Agent</span>
+            <span class="agent-role">Licensed Agent · North Central Ohio</span>
             <h2 class="section-h2" style="margin-top:6px;">Ben Ramey</h2>
             <p class="mono" style="margin-top:10px;font-size:0.88rem;"><a href="mailto:ben@mtiainsurance.com" style="color:var(--accent);">ben@mtiainsurance.com</a></p>
             <p>Ben brings nearly two decades of experience working with people and building trusted relationships. He spent nine years with Sears Holdings and nine years with L Brands, where he earned national recognition for leadership and commitment to great service.</p>
@@ -103,12 +113,12 @@
           </div>
         </article>
 
-        <article class="agent-bio-row" id="danielle">
+        <article class="agent-bio-row" id="danielle" data-agent-area="galion">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-danielle.jpg" alt="Danielle Stamper with her family" style="object-position: center 15%;">
           </div>
           <div class="agent-bio-text">
-            <span class="agent-role">Licensed Agent</span>
+            <span class="agent-role">Licensed Agent · Crestline &amp; Galion</span>
             <h2 class="section-h2" style="margin-top:6px;">Danielle Stamper</h2>
             <p class="mono" style="margin-top:10px;font-size:0.88rem;"><a href="mailto:danielle@mtiainsurance.com" style="color:var(--accent);">danielle@mtiainsurance.com</a></p>
             <p>Danielle Stamper is a lifelong resident of the Crestline/Galion area. She graduated from Mansfield St. Peter's High School, earned her Associate degree in Paralegal Studies, and worked 11 years as a paralegal at Badnell &amp; Dick Co., LPA and Richland Bureau of Credits.</p>
@@ -116,12 +126,12 @@
           </div>
         </article>
 
-        <article class="agent-bio-row" id="chas">
+        <article class="agent-bio-row" id="chas" data-agent-area="knox">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-chas.jpg" alt="Chas Thomas with his three children" style="object-position: center 10%;">
           </div>
           <div class="agent-bio-text">
-            <span class="agent-role">Licensed Agent</span>
+            <span class="agent-role">Licensed Agent · Fredericktown &amp; Knox County</span>
             <h2 class="section-h2" style="margin-top:6px;">Chas Thomas</h2>
             <p class="mono" style="margin-top:10px;font-size:0.88rem;"><a href="mailto:chas@mtiainsurance.com" style="color:var(--accent);">chas@mtiainsurance.com</a></p>
             <p>A lifelong resident of Knox County, Chas graduated from Fredericktown High School and attended the University of Toledo. He is also Co-owner and Operations Manager of Charles Thomas Auction Service in Fredericktown, Ohio.</p>
@@ -129,12 +139,12 @@
           </div>
         </article>
 
-        <article class="agent-bio-row" id="janet">
+        <article class="agent-bio-row" id="janet" data-agent-area="galion">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-janet.jpg" alt="Janet Yeager with her children" style="object-position: center 15%;">
           </div>
           <div class="agent-bio-text">
-            <span class="agent-role">Licensed Agent · Property &amp; Casualty</span>
+            <span class="agent-role">Licensed Agent · Property &amp; Casualty · Galion</span>
             <h2 class="section-h2" style="margin-top:6px;">Janet Yeager</h2>
             <p class="mono" style="margin-top:10px;font-size:0.88rem;"><a href="mailto:janet@mtiainsurance.com" style="color:var(--accent);">janet@mtiainsurance.com</a></p>
             <p>Janet is a lifelong resident of the Crestline/Galion area. A graduate of Crestline High School (1990) and the North Central State College Police Academy (2002), she spent more than 20 years in criminal justice as a law enforcement officer, probation officer, and clerk of courts.</p>
@@ -142,12 +152,12 @@
           </div>
         </article>
 
-        <article class="agent-bio-row" id="kayla" style="border-bottom:0;">
+        <article class="agent-bio-row" id="kayla" data-agent-area="mansfield" style="border-bottom:0;">
           <div class="agent-bio-photo">
             <img src="assets/img/agent-kayla.jpg" alt="Kayla Cyrus with her husband and children" style="object-position: center 15%;">
           </div>
           <div class="agent-bio-text">
-            <span class="agent-role">Licensed Agent</span>
+            <span class="agent-role">Licensed Agent · Mansfield &amp; Richland County</span>
             <h2 class="section-h2" style="margin-top:6px;">Kayla Cyrus</h2>
             <p class="mono" style="margin-top:10px;font-size:0.88rem;"><a href="mailto:kayla@mtiainsurance.com" style="color:var(--accent);">kayla@mtiainsurance.com</a></p>
             <p>Born and raised in Mansfield, Ohio, and a graduate of Madison Comprehensive High School, Kayla holds a degree in Veterinary Technology, a Bachelor's in Business Administration, and an Associate's in Marketing.</p>

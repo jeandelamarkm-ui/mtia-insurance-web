@@ -8,19 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=SUSE:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <!-- Sticky Editorial Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="MTIA Insurance Home">
         <span class="brand-mark" aria-hidden="true">
-          <span class="bm-light">M</span>
-          <span class="bm-dark">T</span>
-          <span class="bm-dark">I</span>
-          <span class="bm-light">A</span>
+          <span class="bm-light">M</span><span class="bm-dark">T</span>
+          <span class="bm-dark">I</span><span class="bm-light">A</span>
         </span>
         <span class="brand-text">
           <span class="brand-name">MTIA Insurance</span>
@@ -29,6 +29,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#blueprint">Plan Builder</a>
         <a href="coverage.html">Coverage</a>
         <a href="claims.html">Claims &amp; Carriers</a>
         <a href="agents.html">Our Agents</a>
@@ -47,15 +48,16 @@
     </div>
   </header>
 
-  <!-- Full Mobile Navigation Drawer (includes Claims, Client Service & Contact) -->
+  <!-- Full Mobile Navigation Drawer -->
   <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="index.html" aria-current="page">Home <span class="mono">01</span></a>
-      <a href="coverage.html">Coverage &amp; Industries <span class="mono">02</span></a>
-      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">03</span></a>
-      <a href="agents.html">Our 6 Local Agents <span class="mono">04</span></a>
-      <a href="quote.html#service">Client Service Request <span class="mono">05</span></a>
-      <a href="quote.html#contact">Contact &amp; Office Hours <span class="mono">06</span></a>
+      <a href="#blueprint">Interactive Plan Builder <span class="mono">02</span></a>
+      <a href="coverage.html">Coverage &amp; Industries <span class="mono">03</span></a>
+      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">04</span></a>
+      <a href="agents.html">Our 6 Local Agents <span class="mono">05</span></a>
+      <a href="quote.html#service">Client Service Request <span class="mono">06</span></a>
+      <a href="#office-map">Lexington Office Map <span class="mono">07</span></a>
     </nav>
     <div class="mobile-drawer-footer">
       <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload policy via Canopy Connect</a>
@@ -68,23 +70,33 @@
     <!-- 1. Full-Bleed Dusk Editorial Hero -->
     <section class="hero">
       <div class="hero-media">
-        <img src="assets/img/hero-ohio-home.jpg" alt="Ohio two-story family home at dusk with warm lit windows and oak trees">
+        <img src="assets/img/hero-ohio-home.jpg" data-hero-parallax alt="Ohio two-story family home at dusk with warm lit windows and oak trees">
       </div>
       <div class="container hero-inner">
-        <div class="hero-ledger-card">
-          <div class="hero-ledger-top">
-            <span>Lexington, Ohio · Independent Agency</span>
-            <span>Est. 2011</span>
+        <div class="hero-top-row">
+          <div class="hero-ledger-card">
+            <div class="hero-ledger-top">
+              <span>Lexington, Ohio · Independent Agency</span>
+              <span>Est. 2011</span>
+            </div>
+            <div class="hero-ledger-figure">
+              <strong>20+</strong>
+              <span>carriers compared</span>
+            </div>
+            <p class="hero-ledger-note">
+              A common-sense approach to home, auto, commercial, watercraft, and life insurance — backed by six local Ohio agents.
+            </p>
+            <a href="#blueprint" class="hero-ledger-link">
+              Build your coverage blueprint below &darr;
+            </a>
           </div>
-          <div class="hero-ledger-figure">
-            <strong>20+</strong>
-            <span>carriers compared</span>
-          </div>
-          <p class="hero-ledger-note">
-            A common-sense approach to home, auto, commercial, watercraft, and life insurance — backed by six local Ohio agents.
-          </p>
-          <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="hero-ledger-link">
-            Upload current policy via Canopy Connect &rarr;
+
+          <a href="#office-map" class="hero-office-badge" title="View Lexington office map and hours">
+            <span class="live-pill" data-office-status>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-office-status-text>Lexington Office · Mon–Fri 9 AM–5 PM ET</span>
+            </span>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">14 W Main St, Lexington, OH 44904 &rarr;</span>
           </a>
         </div>
 
@@ -95,218 +107,394 @@
               Matthew Trittschuh Insurance Agency shops more than twenty carriers side by side so your family and business carry the right limits without overpaying.
             </p>
             <div class="hero-cta-row">
-              <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Compare rates via Canopy</a>
-              <a href="quote.html" class="btn btn-outline">Request a quote</a>
+              <a href="#blueprint" class="btn btn-primary">Build your coverage plan</a>
+              <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Upload via Canopy</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Interactive Coverage & Carrier Explorer Ledger -->
-    <section class="section" id="coverage-explorer">
+    <!-- 2. Real Partner Carrier Logo Infinite Marquee -->
+    <section class="marquee-band" aria-label="Partner insurance carriers">
+      <div class="container marquee-label-row">
+        <span class="marquee-label">Independent SIAA Agency · Official Partner Carrier Network</span>
+        <a href="claims.html" class="mono" style="font-size:0.76rem;color:var(--accent);">Search all 23 carrier claims lines &rarr;</a>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <!-- Set A -->
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/erie.png" alt="Erie Insurance"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/travelers.jpg" alt="Travelers"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/safeco.jpg" alt="Safeco"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/progressive.jpg" alt="Progressive"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/nationwide.jpg" alt="Nationwide"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/westfield.jpg" alt="Westfield"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/grange.jpg" alt="Grange Insurance"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/hartford.jpg" alt="The Hartford"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/liberty-mutual.jpg" alt="Liberty Mutual"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/western-reserve.jpg" alt="Western Reserve Group"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/hagerty.jpg" alt="Hagerty"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/foremost.jpg" alt="Foremost Insurance Group"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/american-modern.jpg" alt="American Modern"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/national-general.jpg" alt="National General"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/kansas-city-life.jpg" alt="Kansas City Life"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/central.jpg" alt="Central Insurance Companies"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/amtrust.jpg" alt="AMTrust"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/encompass.jpg" alt="Encompass"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/guard.jpg" alt="Guard Insurance Group"></a>
+          <a href="claims.html" class="logo-tile"><img src="assets/img/carriers/aegis.jpg" alt="AEGIS"></a>
+          <!-- Set B (seamless loop duplicate) -->
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/erie.png" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/travelers.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/safeco.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/progressive.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/nationwide.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/westfield.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/grange.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/hartford.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/liberty-mutual.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/western-reserve.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/hagerty.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/foremost.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/american-modern.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/national-general.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/kansas-city-life.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/central.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/amtrust.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/encompass.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/guard.jpg" alt=""></a>
+          <a href="claims.html" class="logo-tile" aria-hidden="true" tabindex="-1"><img src="assets/img/carriers/aegis.jpg" alt=""></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE MODULE 1: Ohio Protection Blueprint Configurator -->
+    <section class="section" id="blueprint" data-reveal>
       <div class="container">
         <div class="section-head">
           <div class="section-head-stack">
-            <p class="eyebrow">Lines of coverage</p>
-            <h2 class="section-h2">What we cover, before you call.</h2>
+            <p class="eyebrow">Interactive Coverage Configurator</p>
+            <h2 class="section-h2">Build your Ohio protection blueprint.</h2>
           </div>
-          <a href="coverage.html" class="link-underline">Explore all personal &amp; commercial lines &rarr;</a>
+          <a href="coverage.html" class="link-underline">View full coverage &amp; 10+ industries &rarr;</a>
         </div>
 
-        <div class="ledger-shell" data-coverage-ledger>
-          <div class="ledger-stage" aria-live="polite">
-            <div class="ledger-meta-bar">
-              <span class="ledger-active-name" data-ledger-name>Homeowners &amp; Property</span>
-              <span class="ledger-active-detail" data-ledger-detail>Single-family homes, condos &amp; renters policies</span>
-              <span class="ledger-active-tag" data-ledger-tag>Personal Lines · Ohio</span>
+        <div class="config-layout" data-configurator>
+          <!-- Left Controls -->
+          <div class="config-controls">
+            <div class="config-step-block">
+              <div class="config-step-head">
+                <h3>1. Select everything you want protected</h3>
+                <span>Toggle 1 or more</span>
+              </div>
+              <div class="toggle-card-grid">
+                <button type="button" class="toggle-card is-selected" data-line-toggle="home" aria-pressed="true">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Homeowners / Condo</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Single-family homes, condos &amp; renters</span>
+                </button>
+
+                <button type="button" class="toggle-card is-selected" data-line-toggle="auto" aria-pressed="true">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Auto &amp; Vehicles</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Cars, teen drivers, motorcycles, RVs &amp; classics</span>
+                </button>
+
+                <button type="button" class="toggle-card" data-line-toggle="boat" aria-pressed="false">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Boat &amp; Watercraft</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Boats, yachts, trailers &amp; personal watercraft</span>
+                </button>
+
+                <button type="button" class="toggle-card" data-line-toggle="umbrella" aria-pressed="false">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Umbrella Liability</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Extra liability protection above primary limits</span>
+                </button>
+
+                <button type="button" class="toggle-card" data-line-toggle="commercial" aria-pressed="false">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Commercial / Business</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Contractors, manufacturing, retail, fleets &amp; more</span>
+                </button>
+
+                <button type="button" class="toggle-card" data-line-toggle="life" aria-pressed="false">
+                  <span class="toggle-card-top">
+                    <span class="toggle-card-name">Life &amp; Annuities</span>
+                    <span class="toggle-check" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="toggle-card-sub">Term, whole life, no-lapse universal &amp; annuities</span>
+                </button>
+              </div>
             </div>
-            <div class="ledger-giant-readout">
-              <div class="ledger-giant-value" data-ledger-giant>Home + Condo</div>
-              <p class="ledger-giant-summary" data-ledger-summary>
-                Dwelling, personal property, loss of use, and liability reviewed side by side across our independent carrier network — with multi-policy bundling when paired with auto.
-              </p>
+
+            <div class="config-step-block">
+              <div class="config-step-head">
+                <h3>2. Where in Ohio are you located?</h3>
+                <span>Matches local agent</span>
+              </div>
+              <div class="pill-selector">
+                <button type="button" class="pill-opt is-selected" data-town-opt="Lexington" aria-pressed="true">Lexington</button>
+                <button type="button" class="pill-opt" data-town-opt="Mansfield" aria-pressed="false">Mansfield</button>
+                <button type="button" class="pill-opt" data-town-opt="Galion / Crestline" aria-pressed="false">Galion / Crestline</button>
+                <button type="button" class="pill-opt" data-town-opt="Fredericktown / Knox" aria-pressed="false">Fredericktown / Knox</button>
+                <button type="button" class="pill-opt" data-town-opt="Other Ohio" aria-pressed="false">Other Ohio</button>
+              </div>
             </div>
-            <div class="ledger-carrier-pills" data-ledger-carriers>
-              <span class="carrier-chip">Erie</span>
-              <span class="carrier-chip">Travelers</span>
-              <span class="carrier-chip">Safeco</span>
-              <span class="carrier-chip">Grange</span>
-              <span class="carrier-chip">Westfield</span>
-              <span class="carrier-chip">Nationwide</span>
-              <span class="carrier-chip">Western Reserve</span>
+
+            <div class="config-step-block">
+              <div class="config-step-head">
+                <h3>3. What matters most right now?</h3>
+                <span>Tailors your audit</span>
+              </div>
+              <div class="pill-selector">
+                <button type="button" class="pill-opt is-selected" data-goal-opt="Check if I'm overpaying" aria-pressed="true">Check if I'm overpaying</button>
+                <button type="button" class="pill-opt" data-goal-opt="Find coverage gaps" aria-pressed="false">Find coverage gaps</button>
+                <button type="button" class="pill-opt" data-goal-opt="Bundle under 1 local team" aria-pressed="false">Bundle under 1 local team</button>
+                <button type="button" class="pill-opt" data-goal-opt="Insure a new home or business" aria-pressed="false">New home or business</button>
+              </div>
+            </div>
+
+            <div class="config-step-block">
+              <div class="config-step-head">
+                <h3>4. Preferred deductible comfort level</h3>
+                <span>Compared side by side</span>
+              </div>
+              <div class="deductible-grid">
+                <button type="button" class="deductible-btn" data-deductible-opt="low" aria-pressed="false">
+                  <strong>$500 – $1,000</strong>
+                  <span>Lower out-of-pocket</span>
+                </button>
+                <button type="button" class="deductible-btn is-selected" data-deductible-opt="balanced" aria-pressed="true">
+                  <strong>$1,000 – $2,500</strong>
+                  <span>Balanced Ohio standard</span>
+                </button>
+                <button type="button" class="deductible-btn" data-deductible-opt="high" aria-pressed="false">
+                  <strong>$2,500+</strong>
+                  <span>Major-loss protection</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="ledger-table" role="region" aria-label="Coverage selector">
-            <div class="ledger-header-row" aria-hidden="true">
-              <span>Coverage line</span>
-              <span>What's protected</span>
-              <span>Policy scope</span>
-              <span style="text-align:right;">Select</span>
+          <!-- Right Sticky Live Blueprint Card -->
+          <aside class="blueprint-sticky" aria-live="polite">
+            <div class="blueprint-top">
+              <h3>Your MTIA blueprint</h3>
+              <span class="bundle-badge" data-bp-bundle>Multi-Policy Bundle Eligible</span>
             </div>
 
-            <button
-              type="button"
-              class="ledger-row is-active"
-              data-ledger-row
-              aria-pressed="true"
-              data-name="Homeowners &amp; Property"
-              data-detail="Single-family homes, condos &amp; renters policies"
-              data-tag="Personal Lines · Ohio"
-              data-giant="Home + Condo"
-              data-summary="Dwelling, personal property, loss of use, and liability reviewed side by side across our independent carrier network — with multi-policy bundling when paired with auto."
-              data-carriers="Erie|Travelers|Safeco|Grange|Westfield|Nationwide|Western Reserve">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Homeowners &amp; Property</span>
-              <span class="ledger-row-profile">Homes, condos, renters &amp; scheduled valuables</span>
-              <span class="ledger-row-stat">Multi-carrier</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <div class="blueprint-metric-row">
+              <div class="blueprint-big-num" data-bp-count>2 Policies</div>
+              <div class="blueprint-big-sub" data-bp-carrier-count>10 matched partners</div>
+            </div>
 
-            <button
-              type="button"
-              class="ledger-row"
-              data-ledger-row
-              aria-pressed="false"
-              data-name="Auto &amp; Motor Vehicles"
-              data-detail="Daily drivers, teen drivers, motorcycles, RVs &amp; ATVs"
-              data-tag="Personal Lines · Ohio"
-              data-giant="Auto + RV"
-              data-summary="Collision, comprehensive, uninsured motorist, and collector-vehicle coverage compared across regional mutuals and national carriers so you never renew on autopilot."
-              data-carriers="Erie|Progressive|Safeco|Travelers|Hagerty|Foremost|Liberty Mutual">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Auto &amp; Motor Vehicles</span>
-              <span class="ledger-row-profile">Automobiles, motorcycles, RVs, ATVs &amp; classic cars</span>
-              <span class="ledger-row-stat">20+ partners</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <div class="blueprint-list">
+              <div class="blueprint-line">
+                <strong>Lines selected</strong>
+                <span data-bp-lines>Homeowners / Condo + Auto / Vehicles</span>
+              </div>
+              <div class="blueprint-line">
+                <strong>Community</strong>
+                <span data-bp-town>Lexington, OH</span>
+              </div>
+              <div class="blueprint-line">
+                <strong>Audit focus</strong>
+                <span data-bp-goal>Check if I'm overpaying</span>
+              </div>
+            </div>
 
-            <button
-              type="button"
-              class="ledger-row"
-              data-ledger-row
-              aria-pressed="false"
-              data-name="Commercial &amp; Business"
-              data-detail="General liability, commercial auto, property, inland marine &amp; umbrella"
-              data-tag="10+ Ohio Industries"
-              data-giant="10+ Sectors"
-              data-summary="Tailored commercial packages for contractors, manufacturers, retail shops, restaurants, auto dealers, apartments, wholesale distributors, self storage, and trucking operations."
-              data-carriers="Westfield|Travelers|Hartford|Grange|Donegal|AMTrust|Central">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Commercial &amp; Business</span>
-              <span class="ledger-row-profile">Contractors, manufacturing, retail, food service, trucking &amp; more</span>
-              <span class="ledger-row-stat">8 core lines</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <div class="blueprint-carriers-box">
+              <span class="blueprint-mini-label">Partner carriers we can quote for this mix</span>
+              <div class="blueprint-carrier-logos" data-bp-carriers></div>
+            </div>
 
-            <button
-              type="button"
-              class="ledger-row"
-              data-ledger-row
-              aria-pressed="false"
-              data-name="Life &amp; Annuities"
-              data-detail="Term life, whole life, no-lapse guarantee universal &amp; annuities"
-              data-tag="Ohio Licensed"
-              data-giant="4 Plan Types"
-              data-summary="Straightforward life protection structured around your mortgage, family income, or business succession goals — without pushy scripts or one-carrier quotas."
-              data-carriers="Kansas City Life|Nationwide|Erie|Grange">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Life &amp; Annuities</span>
-              <span class="ledger-row-profile">Term, whole life, no-lapse universal &amp; annuities</span>
-              <span class="ledger-row-stat">Custom terms</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <div class="blueprint-agent-match">
+              <img src="assets/img/agent-matthew.jpg" alt="Matthew Trittschuh" data-bp-agent-img>
+              <div class="blueprint-agent-info">
+                <small>Matched Local Ohio Agent</small>
+                <strong data-bp-agent-name>Matthew Trittschuh</strong>
+                <span data-bp-agent-role>Owner / President · matt@mtiainsurance.com</span>
+              </div>
+            </div>
 
-            <button
-              type="button"
-              class="ledger-row"
-              data-ledger-row
-              aria-pressed="false"
-              data-name="Watercraft &amp; Recreation"
-              data-detail="Boats, yachts &amp; personal watercraft"
-              data-tag="Personal Lines"
-              data-giant="Boats + PWC"
-              data-summary="Agreed-value hull, trailer, water-sports liability, and seasonal lake coverage paired cleanly with your home and auto policies."
-              data-carriers="American Modern|Progressive|Foremost|Safeco">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Watercraft &amp; Recreation</span>
-              <span class="ledger-row-profile">Boats, yachts &amp; personal watercraft</span>
-              <span class="ledger-row-stat">Bundle-ready</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <p class="blueprint-deductible-note" data-bp-deductible-note></p>
 
-            <button
-              type="button"
-              class="ledger-row"
-              data-ledger-row
-              aria-pressed="false"
-              data-name="Umbrella Liability"
-              data-detail="Personal excess liability &amp; commercial umbrella layers"
-              data-tag="Asset Protection"
-              data-giant="Excess Layer"
-              data-summary="Extra liability protection above your underlying home, auto, boat, or commercial policies to help protect savings and future earnings after a major claim."
-              data-carriers="Erie|Travelers|Safeco|Westfield|Grange|Hartford">
-              <span class="ledger-row-title"><span class="ledger-dot"></span>Umbrella Liability</span>
-              <span class="ledger-row-profile">Personal &amp; commercial excess liability above primary limits</span>
-              <span class="ledger-row-stat">Personal + Biz</span>
-              <span class="ledger-row-action">Inspect</span>
-            </button>
+            <div class="blueprint-actions">
+              <a href="quote.html?lines=home,auto&town=Lexington#quote-forms" class="btn btn-primary" data-bp-quote-link>Send this blueprint to Quote &rarr;</a>
+              <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Or upload current policy via Canopy</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE MODULE 2: Visual Captive vs. MTIA Independent Comparator -->
+    <section class="section" id="compare" data-reveal>
+      <div class="container" data-comparator>
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="eyebrow">Interactive Comparison</p>
+            <h2 class="section-h2">Captive agent vs. MTIA independent.</h2>
+          </div>
+          <p class="lead">Click a real Ohio scenario below to compare what happens with a one-company agent versus an independent Lexington team quoting 20+ carriers.</p>
+        </div>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Comparison scenarios">
+          <button type="button" class="scenario-btn is-active" role="tab" aria-selected="true" data-scenario-btn="renewal">
+            <small>SCENARIO 01</small>
+            <strong>Rate hike at renewal</strong>
+          </button>
+          <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario-btn="teen">
+            <small>SCENARIO 02</small>
+            <strong>Teen driver or boat added</strong>
+          </button>
+          <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario-btn="claim">
+            <small>SCENARIO 03</small>
+            <strong>Storm or roof claim</strong>
+          </button>
+          <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-scenario-btn="business">
+            <small>SCENARIO 04</small>
+            <strong>Growing a local business</strong>
+          </button>
+        </div>
+
+        <div class="compare-split" aria-live="polite">
+          <article class="compare-card is-captive">
+            <div class="compare-card-head">
+              <strong class="mono" style="font-size:0.86rem;color:var(--text-muted);">Traditional Captive Agency</strong>
+              <span class="compare-tag">1 Carrier Only</span>
+            </div>
+            <h3 class="compare-headline" data-cmp-captive-title>One carrier raises rates. You are stuck.</h3>
+            <div class="compare-meter-wrap">
+              <div class="compare-meter-label">
+                <span>Market access</span>
+                <span data-cmp-captive-meter>1 carrier option</span>
+              </div>
+              <div class="compare-meter-track">
+                <div class="compare-meter-fill" data-cmp-captive-fill style="width:8%;"></div>
+              </div>
+            </div>
+            <ul class="compare-points" data-cmp-captive-list></ul>
+          </article>
+
+          <article class="compare-card is-mtia">
+            <div class="compare-card-head">
+              <strong class="mono" style="font-size:0.86rem;color:var(--text);">MTIA Insurance (Independent)</strong>
+              <span class="compare-tag">20+ Carriers · SIAA</span>
+            </div>
+            <h3 class="compare-headline" data-cmp-mtia-title>We re-shop 20+ carriers. You keep your agent.</h3>
+            <div class="compare-meter-wrap">
+              <div class="compare-meter-label">
+                <span>Market access</span>
+                <span data-cmp-mtia-meter>20+ Ohio partner carriers</span>
+              </div>
+              <div class="compare-meter-track">
+                <div class="compare-meter-fill" data-cmp-mtia-fill style="width:94%;"></div>
+              </div>
+            </div>
+            <ul class="compare-points" data-cmp-mtia-list></ul>
+          </article>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-cell">
+            <div class="stat-val">20+</div>
+            <div class="stat-label">Independent partner insurance carriers</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val">2011</div>
+            <div class="stat-label">Founded in North Central Ohio by Matthew Trittschuh</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val">6</div>
+            <div class="stat-label">Licensed local agents living in our communities</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-val">SIAA</div>
+            <div class="stat-label">Strategic Insurance Agency Alliance member access</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 4-Step Editorial Process -->
-    <section class="section">
+    <!-- 5. INTERACTIVE MODULE 3: 4-Step Process Console -->
+    <section class="section" data-reveal>
       <div class="container">
         <div class="section-head">
           <div class="section-head-stack">
             <p class="eyebrow">How it works</p>
             <h2 class="section-h2">There's a better way to get insured.</h2>
           </div>
-          <p class="lead">
-            No call-center transfers and no guessing whether your deductibles match. Four clear steps from your current declarations page to verified coverage.
-          </p>
+          <p class="lead">Click any step to inspect how MTIA takes you from your current declarations page to verified multi-carrier coverage without a single day unprotected.</p>
         </div>
 
-        <div class="process-list">
-          <div class="process-item">
-            <div class="process-num">01</div>
-            <h3 class="process-title">Get connected</h3>
-            <div class="process-copy">
-              <p>We start by learning what you own, how you drive, or how your business operates — asking the right questions to separate what you truly need from what you don't.</p>
-              <p class="process-note">Call (419) 775-5758, stop by 14 W Main St in Lexington, or share your current policy via Canopy Connect.</p>
-            </div>
+        <div class="stepper-grid" data-stepper>
+          <div class="stepper-list">
+            <button type="button" class="stepper-btn is-active" data-step-btn="01" aria-pressed="true">
+              <span class="stepper-num">01</span>
+              <span>
+                <h3>Get connected</h3>
+                <p>Share your existing policy in 60 seconds with Canopy Connect, or call our Lexington office so we learn what you actually need.</p>
+              </span>
+            </button>
+
+            <button type="button" class="stepper-btn" data-step-btn="02" aria-pressed="false">
+              <span class="stepper-num">02</span>
+              <span>
+                <h3>Obtain apples-to-apples quotes</h3>
+                <p>We compare your exact limits across 20+ regional and national carriers — never stripping protection just to look cheaper.</p>
+              </span>
+            </button>
+
+            <button type="button" class="stepper-btn" data-step-btn="03" aria-pressed="false">
+              <span class="stepper-num">03</span>
+              <span>
+                <h3>Switch without gaps</h3>
+                <p>We coordinate effective dates, mortgagees, lienholders, and commercial certificates so your switch is completely clean.</p>
+              </span>
+            </button>
+
+            <button type="button" class="stepper-btn" data-step-btn="04" aria-pressed="false">
+              <span class="stepper-num">04</span>
+              <span>
+                <h3>Stay backed locally</h3>
+                <p>When a storm hits, you add a driver, or renewal shifts, you talk to the same local Ohio team year after year.</p>
+              </span>
+            </button>
           </div>
 
-          <div class="process-item">
-            <div class="process-num">02</div>
-            <h3 class="process-title">Obtain apples-to-apples quotes</h3>
-            <div class="process-copy">
-              <p>We shop your exact limits across more than twenty carriers and bring back side-by-side options so you can see every deductible, endorsement, and bundle discount clearly.</p>
-              <p class="process-note">True apples-to-apples comparison — never stripping coverage just to look cheaper.</p>
+          <div class="stepper-console" aria-live="polite">
+            <div class="console-topbar">
+              <span data-con-bar>STEP 01 / INTAKE</span>
+              <span class="mono" style="color:var(--accent);">MTIA WORKFLOW</span>
             </div>
-          </div>
-
-          <div class="process-item">
-            <div class="process-num">03</div>
-            <h3 class="process-title">Switch without gaps</h3>
-            <div class="process-copy">
-              <p>When you pick the best fit, we handle the paperwork and coordinate effective dates so there is zero gap between your old policy and your new one.</p>
-              <p class="process-note">Home mortgagees, auto lienholders, and certificates of insurance handled cleanly.</p>
-            </div>
-          </div>
-
-          <div class="process-item">
-            <div class="process-num">04</div>
-            <h3 class="process-title">Stay backed locally</h3>
-            <div class="process-copy">
-              <p>When a hailstorm hits, you add a teen driver, or your business buys a new truck, you call the same Lexington team that built your plan — not a rotating national queue.</p>
-              <p class="process-note">Ongoing policy reviews and direct claims guidance whenever you need us.</p>
+            <div class="console-body">
+              <span class="console-step-tag" data-con-tag>Canopy Connect or 5-Minute Call</span>
+              <h3 class="console-title" data-con-title>Share your current declarations page.</h3>
+              <div class="console-rows" data-con-rows></div>
+              <div>
+                <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-con-cta>Upload via Canopy Connect &rarr;</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Clover-Green Canopy Connect Audit Worksheet -->
-    <section class="section section-clover" id="canopy">
+    <!-- 6. Clover-Green Canopy Connect Audit Worksheet -->
+    <section class="section section-clover" id="canopy" data-reveal>
       <div class="container worksheet-grid">
         <div class="worksheet-copy">
           <p class="eyebrow">Instant Policy Upload</p>
@@ -373,67 +561,8 @@
       </div>
     </section>
 
-    <!-- 5. Captive vs. Independent + Carrier Network -->
-    <section class="section" id="carriers">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head-stack">
-            <p class="eyebrow">Why independent matters</p>
-            <h2 class="section-h2">A captive agent quotes one company. We shop twenty.</h2>
-          </div>
-          <a href="claims.html" class="link-underline">View all 23 carrier claims numbers &rarr;</a>
-        </div>
-
-        <p class="lead">
-          When a single-brand carrier raises rates in Ohio or tightens roof guidelines, a captive agent has nowhere else to look. As an independent SIAA member agency, MTIA compares options across major regional and national partners so you keep your agent even when changing carriers.
-        </p>
-
-        <div class="stats-grid">
-          <div class="stat-cell">
-            <div class="stat-val">20+</div>
-            <div class="stat-label">Independent partner insurance carriers</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-val">2011</div>
-            <div class="stat-label">Founded in North Central Ohio by Matthew Trittschuh</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-val">6</div>
-            <div class="stat-label">Licensed local agents living in our communities</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-val">SIAA</div>
-            <div class="stat-label">Strategic Insurance Agency Alliance partner access</div>
-          </div>
-        </div>
-
-        <div class="carrier-grid" aria-label="MTIA partner insurance carriers">
-          <a href="claims.html" class="carrier-cell">Erie Insurance</a>
-          <a href="claims.html" class="carrier-cell">Travelers</a>
-          <a href="claims.html" class="carrier-cell">Safeco</a>
-          <a href="claims.html" class="carrier-cell">Progressive</a>
-          <a href="claims.html" class="carrier-cell">Nationwide</a>
-          <a href="claims.html" class="carrier-cell">Westfield</a>
-          <a href="claims.html" class="carrier-cell">Grange Insurance</a>
-          <a href="claims.html" class="carrier-cell">The Hartford</a>
-          <a href="claims.html" class="carrier-cell">Liberty Mutual</a>
-          <a href="claims.html" class="carrier-cell">Western Reserve Group</a>
-          <a href="claims.html" class="carrier-cell">Donegal</a>
-          <a href="claims.html" class="carrier-cell">Hagerty</a>
-          <a href="claims.html" class="carrier-cell">Foremost</a>
-          <a href="claims.html" class="carrier-cell">American Modern</a>
-          <a href="claims.html" class="carrier-cell">National General</a>
-          <a href="claims.html" class="carrier-cell">Kansas City Life</a>
-          <a href="claims.html" class="carrier-cell">AEGIS</a>
-          <a href="claims.html" class="carrier-cell">Branch</a>
-          <a href="claims.html" class="carrier-cell">GEICO</a>
-          <a href="claims.html" class="carrier-cell">Central Insurance</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Six Real Local Agents Strip -->
-    <section class="section" id="agents">
+    <!-- 7. Six Real Local Agents Strip -->
+    <section class="section" id="agents" data-reveal>
       <div class="container">
         <div class="section-head">
           <div class="section-head-stack">
@@ -537,8 +666,8 @@
       </div>
     </section>
 
-    <!-- 7. Real Client Testimonial -->
-    <section class="section">
+    <!-- 8. Real Client Testimonial -->
+    <section class="section" data-reveal>
       <div class="container testimonial-wrap">
         <p class="eyebrow">From a local client</p>
         <blockquote class="testimonial-quote">
@@ -551,8 +680,69 @@
       </div>
     </section>
 
-    <!-- 8. FAQ Accordion -->
-    <section class="section" id="faq">
+    <!-- 9. INTERACTIVE MODULE 4: Dark Editorial Lexington Office Map -->
+    <section class="section" id="office-map" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-stack">
+            <p class="eyebrow">Visit Our Office</p>
+            <h2 class="section-h2">Right on Main Street in Lexington.</h2>
+          </div>
+          <span class="live-pill" data-office-status>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-office-status-text>Lexington Office · Mon–Fri 9 AM–5 PM ET</span>
+          </span>
+        </div>
+
+        <div class="office-map-grid">
+          <div class="office-info-panel">
+            <div>
+              <h3 class="card-h3">Matthew Trittschuh Insurance Agency</h3>
+              <p class="lead" style="margin-top:8px;font-size:0.96rem;">Stop in to review your declarations page over coffee, or call our direct local desk — never a national call center.</p>
+            </div>
+
+            <div class="office-meta-rows">
+              <div class="office-meta-row">
+                <small>Address</small>
+                <strong>14 W Main St, Lexington, OH 44904</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Phone</small>
+                <a href="tel:14197755758" class="mono">(419) 775-5758</a>
+              </div>
+              <div class="office-meta-row">
+                <small>Fax</small>
+                <strong class="mono">(419) 464-9961</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Hours</small>
+                <strong>Mon–Fri 9 AM–5 PM (Sat by Appt)</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Email</small>
+                <a href="mailto:info@mtiainsurance.com" class="mono">info@mtiainsurance.com</a>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="https://maps.google.com/?q=14+W+Main+St,+Lexington,+OH+44904" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Directions &rarr;</a>
+              <button type="button" class="btn btn-outline" data-copy-address>Copy address</button>
+            </div>
+          </div>
+
+          <div class="map-frame-shell">
+            <div class="mtia-leaflet-map" data-office-map aria-label="Interactive dark map of MTIA Insurance office at 14 W Main St, Lexington, Ohio 44904"></div>
+            <div class="map-overlay-card">
+              <strong>MTIA Insurance · Downtown Lexington</strong>
+              <span>40.6788&deg; N, 82.5845&deg; W · 14 W Main St</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ Accordion -->
+    <section class="section" id="faq" data-reveal>
       <div class="container faq-layout">
         <div>
           <p class="eyebrow">Straight answers</p>
@@ -619,7 +809,7 @@
       </div>
     </section>
 
-    <!-- 9. Closing CTA -->
+    <!-- 11. Closing CTA -->
     <section class="closing-cta">
       <div class="container closing-cta-grid">
         <div>
@@ -661,6 +851,7 @@
 
         <div class="footer-col">
           <h4>Navigation</h4>
+          <a href="#blueprint">Interactive Plan Builder</a>
           <a href="coverage.html">Personal &amp; Commercial Coverage</a>
           <a href="claims.html">Claims Directory (23 Carriers)</a>
           <a href="agents.html">Our 6 Licensed Agents</a>
@@ -699,6 +890,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

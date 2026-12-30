@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=SUSE:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -25,6 +27,7 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#blueprint">Plan Builder</a>
         <a href="coverage.html">Coverage</a>
         <a href="claims.html">Claims &amp; Carriers</a>
         <a href="agents.html">Our Agents</a>
@@ -45,11 +48,12 @@
   <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
     <nav class="mobile-nav-list" aria-label="Mobile navigation">
       <a href="index.html">Home <span class="mono">01</span></a>
-      <a href="coverage.html">Coverage &amp; Industries <span class="mono">02</span></a>
-      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">03</span></a>
-      <a href="agents.html">Our 6 Local Agents <span class="mono">04</span></a>
-      <a href="quote.html#service" aria-current="page">Client Service Request <span class="mono">05</span></a>
-      <a href="quote.html#contact">Contact &amp; Office Hours <span class="mono">06</span></a>
+      <a href="index.html#blueprint">Interactive Plan Builder <span class="mono">02</span></a>
+      <a href="coverage.html">Coverage &amp; Industries <span class="mono">03</span></a>
+      <a href="claims.html">Claims &amp; 23 Carriers <span class="mono">04</span></a>
+      <a href="agents.html">Our 6 Local Agents <span class="mono">05</span></a>
+      <a href="quote.html#service" aria-current="page">Client Service Request <span class="mono">06</span></a>
+      <a href="quote.html#contact">Contact &amp; Office Map <span class="mono">07</span></a>
     </nav>
     <div class="mobile-drawer-footer">
       <a href="https://app.usecanopy.com/c/mtia-insurance" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Upload policy via Canopy Connect</a>
@@ -106,6 +110,8 @@
             <h2 class="section-h2">Start a quote or service request.</h2>
           </div>
         </div>
+
+        <div class="blueprint-imported-banner" data-bp-imported role="status"></div>
 
         <div class="tabs-bar" role="tablist" aria-label="Request type">
           <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-target="quote">Request a Quote</button>
@@ -193,7 +199,7 @@
           </div>
         </div>
 
-        <!-- Tab 2: Client Service Request (fixes 1979-only DOB bug!) -->
+        <!-- Tab 2: Client Service Request -->
         <div class="form-card" data-tab-panel="service" style="display:none;">
           <form data-draft-form data-subject="Client Service Request — MTIA Website">
             <div class="form-grid">
@@ -250,7 +256,7 @@
       </div>
     </section>
 
-    <!-- Office Contact & Directions -->
+    <!-- Dark Editorial Interactive Map & Office Contact -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head" style="margin-bottom:32px;">
@@ -258,24 +264,48 @@
             <p class="eyebrow">Visit or Call</p>
             <h2 class="section-h2">14 W Main St, Lexington, Ohio.</h2>
           </div>
+          <span class="live-pill" data-office-status>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-office-status-text>Lexington Office · Mon–Fri 9 AM–5 PM ET</span>
+          </span>
         </div>
 
-        <div class="stats-grid" style="margin-top:0;">
-          <div class="stat-cell">
-            <div class="stat-val" style="font-size:1.45rem;">(419) 775-5758</div>
-            <div class="stat-label"><a href="tel:14197755758" style="color:var(--accent);">Office Phone (tap to call)</a><br>Fax: (419) 464-9961</div>
+        <div class="office-map-grid">
+          <div class="office-info-panel">
+            <div class="office-meta-rows" style="border-top:0;">
+              <div class="office-meta-row">
+                <small>Address</small>
+                <strong>14 W Main St, Lexington, OH 44904</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Office Phone</small>
+                <a href="tel:14197755758" class="mono">(419) 775-5758</a>
+              </div>
+              <div class="office-meta-row">
+                <small>Fax</small>
+                <strong class="mono">(419) 464-9961</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Hours</small>
+                <strong>Mon–Fri 9 AM–5 PM (Sat by Appt)</strong>
+              </div>
+              <div class="office-meta-row">
+                <small>Email</small>
+                <a href="mailto:info@mtiainsurance.com" class="mono">info@mtiainsurance.com</a>
+              </div>
+            </div>
+            <div class="hero-cta-row">
+              <a href="https://maps.google.com/?q=14+W+Main+St,+Lexington,+OH+44904" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Directions &rarr;</a>
+              <button type="button" class="btn btn-outline" data-copy-address>Copy address</button>
+            </div>
           </div>
-          <div class="stat-cell">
-            <div class="stat-val" style="font-size:1.3rem;">Mon – Fri</div>
-            <div class="stat-label">9:00 AM – 5:00 PM<br>Saturdays by Appointment</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-val" style="font-size:1.25rem;">14 W Main St</div>
-            <div class="stat-label">Lexington, Ohio 44904<br><a href="https://maps.google.com/?q=14+W+Main+St,+Lexington,+OH+44904" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Get directions &rarr;</a></div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-val" style="font-size:1.15rem;">info@mtia…</div>
-            <div class="stat-label"><a href="mailto:info@mtiainsurance.com" style="color:var(--accent);">info@mtiainsurance.com</a><br>Facebook &amp; Instagram: @mtiainsurance</div>
+
+          <div class="map-frame-shell">
+            <div class="mtia-leaflet-map" data-office-map aria-label="Interactive dark map of MTIA Insurance office at 14 W Main St, Lexington, Ohio 44904"></div>
+            <div class="map-overlay-card">
+              <strong>MTIA Insurance · Downtown Lexington</strong>
+              <span>40.6788&deg; N, 82.5845&deg; W · 14 W Main St</span>
+            </div>
           </div>
         </div>
       </div>
@@ -333,6 +363,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
